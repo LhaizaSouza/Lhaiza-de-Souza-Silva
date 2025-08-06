@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Currículo de Lhaiza de Souza Silva, estudante de Análise e Desenvolvimento de Sistemas, com experiência em suporte administrativo e tecnologia.">
+    <meta name="keywords" content="currículo, Lhaiza de Souza Silva, Análise e Desenvolvimento de Sistemas, tecnologia, Pindamonhangaba">
+    <title>Currículo - Lhaiza de Souza Silva</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <script src="js/html2pdf.bundle.min.js"></script>
+    <script src="https://cdn.emailjs.com/sdk/2.4.0/email.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        body {
+            background: #f4f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        header {
+            background: #2c3e50;
+            color: #fff;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .header-content h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+        }
+
+        .contact {
+            font-size: 1em;
+            margin-bottom: 20px;
+        }
+
+        .contact a {
+            color: #1abc9c;
+            text-decoration: none;
+        }
+
+        .contact a:hover {
+            text-decoration: underline;
+        }
+
+        .buttons {
+            margin-top: 20px;
+        }
+
+        .download-btn, .contact-btn {
+            background: #1abc9c;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            margin: 0 10px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+
+        .download-btn:hover, .contact-btn:hover {
+            background: #16a085;
+        }
+
+        .about, .timeline, .extra, .courses {
+            background: #fff;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .timeline h2, .extra h2, .courses h2 {
+            font-size: 1.8em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .timeline-dot {
+            width: 30px;
+            height: 30px;
+            background: #1abc9c;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 20px;
+        }
+
+        .timeline-content {
+            flex: 1;
+        }
+
+        .timeline-content h3 {
+            font-size: 1.3em;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .timeline-content p {
+            font-size: 1em;
+            color: #7f8c8d;
+        }
+
+        .courses ul {
+            list-style: none;
+        }
+
+        .courses ul li {
+            padding-left: 20px;
+            position: relative;
+            margin-bottom: 10px;
+        }
+
+        .courses ul li::before {
+            content: '•';
+            color: #1abc9c;
+            position: absolute;
+            left: 0;
+        }
+
+        .extra p {
+            margin-bottom: 15px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 1.5em;
+            cursor: pointer;
+        }
+
+        .modal-content h2 {
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .modal-content input, .modal-content textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .modal-content button {
+            background: #1abc9c;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .modal-content button:hover {
+            background: #16a085;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 20px;
+                padding: 10px;
+            }
+
+            header {
+                padding: 20px;
+            }
+
+            .header-content h1 {
+                font-size: 2em;
+            }
+
+            .timeline-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .timeline-dot {
+                margin: 0 auto 10px;
+            }
+
+            .extra p {
+                margin-bottom: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>Lhaiza de Souza Silva</h1>
+                <p class="subtitle">Estudante de Análise e Desenvolvimento de Sistemas</p>
+                <p class="contact">
+                    <strong>Endereço:</strong> Moreira César, Pindamonhangaba/SP - CEP: 12440-50<br>
+                    <strong>Telefone:</strong> (12) 3637-5966 | <strong>Celular:</strong> (12) 99109-9110<br>
+                    <strong>E-mail:</strong> <a href="mailto:lhaizasouza.149@icloud.com">lhaizasouza.149@icloud.com</a>
+                </p>
+                <div class="buttons">
+                    <button class="download-btn" onclick="downloadCV()" aria-label="Baixar currículo em PDF">Download CV</button>
+                    <button class="contact-btn" onclick="openModal()" aria-label="Abrir formulário de contato">Contact Me</button>
+                </div>
+            </div>
+        </header>
+
+        <section class="about">
+            <p>Estudante dedicada ao 4º semestre de Análise e Desenvolvimento de Sistemas, com experiência em suporte administrativo e interesse em tecnologia e inovação. Busco oportunidades para aplicar meus conhecimentos e contribuir para o crescimento da equipe.</p>
+        </section>
+
+        <section class="timeline">
+            <h2>Educação</h2>
+            <div class="timeline-item">
+                <div class="timeline-dot">P</div>
+                <div class="timeline-content">
+                    <h3>Graduação em Análise e Desenvolvimento de Sistemas</h3>
+                    <p>Escola SENAI Félix Guisard - Taubaté/SP</p>
+                    <p>4º Semestre - Previsão de Conclusão: Dezembro 2025</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot">H</div>
+                <div class="timeline-content">
+                    <h3>Ensino Médio</h3>
+                    <p>Escola SESI - Pindamonhangaba/SP</p>
+                    <p>Conclusão: Dezembro 2023</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot">T</div>
+                <div class="timeline-content">
+                    <h3>Ensino Técnico em Administração</h3>
+                    <p>ETEC João Gomes de Araújo - Pindamonhangaba/SP</p>
+                    <p>Conclusão: Dezembro 2023</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="timeline">
+            <h2>Experiência Profissional</h2>
+            <div class="timeline-item">
+                <div class="timeline-dot">J</div>
+                <div class="timeline-content">
+                    <h3>Jovem Aprendiz - Apoio Administrativo na Área de Manutenção</h3>
+                    <p>Euroquadros Indústria Importação e Exportação</p>
+                    <p>2025 | 4 horas por dia</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot">A</div>
+                <div class="timeline-content">
+                    <h3>Apoio Administrativo na Biblioteca Escolar</h3>
+                    <p>SESI Pindamonhangaba - Programa Passaporte para o Futuro</p>
+                    <p>2024 | 4 horas por dia</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="extra">
+            <h2>Experiências Extracurriculares e Idiomas</h2>
+            <p><strong>Experiência Extracurricular:</strong> Integrante da Equipe de Robótica - Tecno Pinda SESI Pindamonhangaba | FIRST LEGO League (FLL) Temporada Into Orbit - 2018/2019</p>
+            <p><strong>Idioma:</strong> Inglês - 3º Módulo (Revolution School, Pindamonhangaba/SP)</p>
+        </section>
+
+        <section class="courses">
+            <h2>Cursos Complementares</h2>
+            <ul>
+                <li>Ética na IA - 4 horas (SENAI, Pindamonhangaba/SP)</li>
+                <li>Power BI - 40 horas (SENAC, Pindamonhangaba/SP)</li>
+                <li>Assistente de Segurança em Redes de Computadores - 290 horas (SENAC, Pindamonhangaba/SP)</li>
+                <li>Preparação para o Mundo do Trabalho - 160 horas (SENAC, Pindamonhangaba/SP)</li>
+                <li>Assistente de RH - 160 horas (SENAC, Pindamonhangaba/SP)</li>
+                <li>Pacote Office 365 - 20 horas (SESI, Pindamonhangaba/SP)</li>
+                <li>Word, PowerPoint - 100 horas (SINDIMETAL, Pindamonhangaba/SP)</li>
+            </ul>
+        </section>
+    </div>
+
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2>Entre em Contato</h2>
+            <form id="contactForm">
+                <input type="text" id="name" placeholder="Seu Nome" required aria-label="Nome">
+                <input type="email" id="email" placeholder="Seu E-mail" required aria-label="E-mail">
+                <textarea id="message" placeholder="Sua Mensagem" rows="5" required aria-label="Mensagem"></textarea>
+                <button type="submit" aria-label="Enviar mensagem">Enviar</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        window.onload = function() {
+            if (typeof html2pdf === 'undefined') {
+                alert('Erro ao carregar a biblioteca de PDF. Verifique se o arquivo html2pdf.bundle.min.js está na pasta js/ ou se há problemas de conexão.');
+                document.querySelector('.download-btn').disabled = true;
+            }
+            emailjs.init("SEU_USER_ID_AQUI"); // Substitua pelo seu User ID do EmailJS
+        };
+
+        function downloadCV() {
+            if (typeof html2pdf === 'undefined') {
+                alert('Biblioteca de PDF não carregada. Verifique se o arquivo html2pdf.bundle.min.js está na pasta js/.');
+                return;
+            }
+            const element = document.querySelector('.container');
+            const opt = {
+                margin: 0.5,
+                filename: 'Lhaiza_de_Souza_Silva_CV.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+            };
+            html2pdf().from(element).set(opt).save();
+        }
+
+        function openModal() {
+            document.getElementById('contactModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('contactModal').style.display = 'none';
+            document.getElementById('contactForm').reset();
+        }
+
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+
+            emailjs.send("service_5mmqalx", "SEU_TEMPLATE_ID_AQUI", {
+                from_name: name,
+                from_email: email,
+                message: message
+            }).then(function(response) {
+                alert('Mensagem enviada com sucesso!');
+                closeModal();
+            }, function(error) {
+                alert('Erro ao enviar mensagem: ' + JSON.stringify(error));
+            });
+        });
+    </script>
+</body>
+</html>
